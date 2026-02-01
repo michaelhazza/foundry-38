@@ -1,0 +1,635 @@
+{
+  "$schema": "service-contracts-v1",
+  "generated": "2026-02-01T12:00:00Z",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "serviceFile": "server/services/auth.service.ts",
+      "function": "register",
+      "parameters": [
+        {"name": "email", "type": "string", "source": "req.body.email"},
+        {"name": "password", "type": "string", "source": "req.body.password"},
+        {"name": "name", "type": "string", "source": "req.body.name"},
+        {"name": "organizationName", "type": "string", "source": "req.body.organizationName"}
+      ],
+      "returns": "Promise<AuthResponse>",
+      "authenticated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "serviceFile": "server/services/auth.service.ts",
+      "function": "login",
+      "parameters": [
+        {"name": "email", "type": "string", "source": "req.body.email"},
+        {"name": "password", "type": "string", "source": "req.body.password"}
+      ],
+      "returns": "Promise<AuthResponse>",
+      "authenticated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "serviceFile": "server/services/auth.service.ts",
+      "function": "refreshToken",
+      "parameters": [
+        {"name": "refreshToken", "type": "string", "source": "req.body.refreshToken"}
+      ],
+      "returns": "Promise<TokenResponse>",
+      "authenticated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "serviceFile": "server/services/auth.service.ts",
+      "function": "logout",
+      "parameters": [
+        {"name": "userId", "type": "number", "source": "req.user.userId"}
+      ],
+      "returns": "Promise<void>",
+      "authenticated": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/forgot-password",
+      "serviceFile": "server/services/auth.service.ts",
+      "function": "forgotPassword",
+      "parameters": [
+        {"name": "email", "type": "string", "source": "req.body.email"}
+      ],
+      "returns": "Promise<void>",
+      "authenticated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/reset-password",
+      "serviceFile": "server/services/auth.service.ts",
+      "function": "resetPassword",
+      "parameters": [
+        {"name": "token", "type": "string", "source": "req.body.token"},
+        {"name": "newPassword", "type": "string", "source": "req.body.newPassword"}
+      ],
+      "returns": "Promise<void>",
+      "authenticated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/verify-reset-token/:token",
+      "serviceFile": "server/services/auth.service.ts",
+      "function": "verifyResetToken",
+      "parameters": [
+        {"name": "token", "type": "string", "source": "req.params.token"}
+      ],
+      "returns": "Promise<{ valid: boolean }>",
+      "authenticated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "serviceFile": "server/services/auth.service.ts",
+      "function": "getMe",
+      "parameters": [
+        {"name": "userId", "type": "number", "source": "req.user.userId"}
+      ],
+      "returns": "Promise<UserResponse>",
+      "authenticated": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/auth/me",
+      "serviceFile": "server/services/auth.service.ts",
+      "function": "updateProfile",
+      "parameters": [
+        {"name": "userId", "type": "number", "source": "req.user.userId"},
+        {"name": "name", "type": "string", "source": "req.body.name"}
+      ],
+      "returns": "Promise<UserResponse>",
+      "authenticated": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/auth/me/password",
+      "serviceFile": "server/services/auth.service.ts",
+      "function": "changePassword",
+      "parameters": [
+        {"name": "userId", "type": "number", "source": "req.user.userId"},
+        {"name": "currentPassword", "type": "string", "source": "req.body.currentPassword"},
+        {"name": "newPassword", "type": "string", "source": "req.body.newPassword"}
+      ],
+      "returns": "Promise<void>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/users",
+      "serviceFile": "server/services/users.service.ts",
+      "function": "getAll",
+      "parameters": [
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"},
+        {"name": "page", "type": "number", "source": "parseQueryInt(req, 'page', 1)"},
+        {"name": "limit", "type": "number", "source": "parseQueryInt(req, 'limit', 20)"}
+      ],
+      "returns": "Promise<PaginatedResponse<User>>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/:id",
+      "serviceFile": "server/services/users.service.ts",
+      "function": "getById",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<User>",
+      "authenticated": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/users",
+      "serviceFile": "server/services/users.service.ts",
+      "function": "create",
+      "parameters": [
+        {"name": "data", "type": "CreateUserInput", "source": "req.body"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<User>",
+      "authenticated": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/users/:id",
+      "serviceFile": "server/services/users.service.ts",
+      "function": "update",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "data", "type": "UpdateUserInput", "source": "req.body"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<User>",
+      "authenticated": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/users/:id",
+      "serviceFile": "server/services/users.service.ts",
+      "function": "remove",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<void>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects",
+      "serviceFile": "server/services/projects.service.ts",
+      "function": "getAll",
+      "parameters": [
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"},
+        {"name": "page", "type": "number", "source": "parseQueryInt(req, 'page', 1)"},
+        {"name": "limit", "type": "number", "source": "parseQueryInt(req, 'limit', 20)"}
+      ],
+      "returns": "Promise<PaginatedResponse<Project>>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:id",
+      "serviceFile": "server/services/projects.service.ts",
+      "function": "getById",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<Project>",
+      "authenticated": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects",
+      "serviceFile": "server/services/projects.service.ts",
+      "function": "create",
+      "parameters": [
+        {"name": "data", "type": "CreateProjectInput", "source": "req.body"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"},
+        {"name": "ownerId", "type": "number", "source": "req.user.userId"}
+      ],
+      "returns": "Promise<Project>",
+      "authenticated": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/projects/:id",
+      "serviceFile": "server/services/projects.service.ts",
+      "function": "update",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "data", "type": "UpdateProjectInput", "source": "req.body"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<Project>",
+      "authenticated": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/projects/:id",
+      "serviceFile": "server/services/projects.service.ts",
+      "function": "softDelete",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<void>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId/data-sources",
+      "serviceFile": "server/services/dataSources.service.ts",
+      "function": "getAll",
+      "parameters": [
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"},
+        {"name": "page", "type": "number", "source": "parseQueryInt(req, 'page', 1)"},
+        {"name": "limit", "type": "number", "source": "parseQueryInt(req, 'limit', 20)"}
+      ],
+      "returns": "Promise<PaginatedResponse<DataSource>>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId/data-sources/:id",
+      "serviceFile": "server/services/dataSources.service.ts",
+      "function": "getById",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<DataSource>",
+      "authenticated": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:projectId/data-sources",
+      "serviceFile": "server/services/dataSources.service.ts",
+      "function": "create",
+      "parameters": [
+        {"name": "data", "type": "CreateDataSourceInput", "source": "req.body"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<DataSource>",
+      "authenticated": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:projectId/data-sources/:id/upload",
+      "serviceFile": "server/services/dataSources.service.ts",
+      "function": "uploadFile",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"},
+        {"name": "file", "type": "Express.Multer.File", "source": "req.file"}
+      ],
+      "returns": "Promise<DataSource>",
+      "authenticated": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/projects/:projectId/data-sources/:id",
+      "serviceFile": "server/services/dataSources.service.ts",
+      "function": "update",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "data", "type": "UpdateDataSourceInput", "source": "req.body"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<DataSource>",
+      "authenticated": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/projects/:projectId/data-sources/:id",
+      "serviceFile": "server/services/dataSources.service.ts",
+      "function": "softDelete",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<void>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId/processing-jobs",
+      "serviceFile": "server/services/processingJobs.service.ts",
+      "function": "getAll",
+      "parameters": [
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"},
+        {"name": "page", "type": "number", "source": "parseQueryInt(req, 'page', 1)"},
+        {"name": "limit", "type": "number", "source": "parseQueryInt(req, 'limit', 20)"}
+      ],
+      "returns": "Promise<PaginatedResponse<ProcessingJob>>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId/processing-jobs/:id",
+      "serviceFile": "server/services/processingJobs.service.ts",
+      "function": "getById",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<ProcessingJob>",
+      "authenticated": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:projectId/processing-jobs",
+      "serviceFile": "server/services/processingJobs.service.ts",
+      "function": "create",
+      "parameters": [
+        {"name": "data", "type": "CreateProcessingJobInput", "source": "req.body"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<ProcessingJob>",
+      "authenticated": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:projectId/processing-jobs/:id/cancel",
+      "serviceFile": "server/services/processingJobs.service.ts",
+      "function": "cancel",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<ProcessingJob>",
+      "authenticated": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/projects/:projectId/processing-jobs/:id",
+      "serviceFile": "server/services/processingJobs.service.ts",
+      "function": "remove",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<void>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId/schema-mappings",
+      "serviceFile": "server/services/schemaMappings.service.ts",
+      "function": "getAll",
+      "parameters": [
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<SchemaMapping[]>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId/schema-mappings/:id",
+      "serviceFile": "server/services/schemaMappings.service.ts",
+      "function": "getById",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<SchemaMapping>",
+      "authenticated": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:projectId/schema-mappings",
+      "serviceFile": "server/services/schemaMappings.service.ts",
+      "function": "create",
+      "parameters": [
+        {"name": "data", "type": "CreateSchemaMappingInput", "source": "req.body"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<SchemaMapping>",
+      "authenticated": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/projects/:projectId/schema-mappings/:id",
+      "serviceFile": "server/services/schemaMappings.service.ts",
+      "function": "update",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "data", "type": "UpdateSchemaMappingInput", "source": "req.body"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<SchemaMapping>",
+      "authenticated": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/projects/:projectId/schema-mappings/:id",
+      "serviceFile": "server/services/schemaMappings.service.ts",
+      "function": "remove",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<void>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId/deidentification-rules",
+      "serviceFile": "server/services/deidentificationRules.service.ts",
+      "function": "getAll",
+      "parameters": [
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<DeidentificationRule[]>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId/deidentification-rules/:id",
+      "serviceFile": "server/services/deidentificationRules.service.ts",
+      "function": "getById",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<DeidentificationRule>",
+      "authenticated": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:projectId/deidentification-rules",
+      "serviceFile": "server/services/deidentificationRules.service.ts",
+      "function": "create",
+      "parameters": [
+        {"name": "data", "type": "CreateDeidentificationRuleInput", "source": "req.body"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<DeidentificationRule>",
+      "authenticated": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/projects/:projectId/deidentification-rules/:id",
+      "serviceFile": "server/services/deidentificationRules.service.ts",
+      "function": "update",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "data", "type": "UpdateDeidentificationRuleInput", "source": "req.body"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<DeidentificationRule>",
+      "authenticated": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/projects/:projectId/deidentification-rules/:id",
+      "serviceFile": "server/services/deidentificationRules.service.ts",
+      "function": "remove",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<void>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId/datasets",
+      "serviceFile": "server/services/datasets.service.ts",
+      "function": "getAll",
+      "parameters": [
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"},
+        {"name": "page", "type": "number", "source": "parseQueryInt(req, 'page', 1)"},
+        {"name": "limit", "type": "number", "source": "parseQueryInt(req, 'limit', 20)"}
+      ],
+      "returns": "Promise<PaginatedResponse<Dataset>>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId/datasets/:id",
+      "serviceFile": "server/services/datasets.service.ts",
+      "function": "getById",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<Dataset>",
+      "authenticated": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:projectId/datasets",
+      "serviceFile": "server/services/datasets.service.ts",
+      "function": "create",
+      "parameters": [
+        {"name": "data", "type": "CreateDatasetInput", "source": "req.body"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<Dataset>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:projectId/datasets/:id/download",
+      "serviceFile": "server/services/datasets.service.ts",
+      "function": "download",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<StreamResponse>",
+      "authenticated": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/projects/:projectId/datasets/:id",
+      "serviceFile": "server/services/datasets.service.ts",
+      "function": "softDelete",
+      "parameters": [
+        {"name": "id", "type": "number", "source": "requireIntParam(req.params.id, 'id')"},
+        {"name": "projectId", "type": "number", "source": "requireIntParam(req.params.projectId, 'projectId')"},
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<void>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/current",
+      "serviceFile": "server/services/organizations.service.ts",
+      "function": "getCurrent",
+      "parameters": [
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<Organization>",
+      "authenticated": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/organizations/current",
+      "serviceFile": "server/services/organizations.service.ts",
+      "function": "update",
+      "parameters": [
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"},
+        {"name": "data", "type": "UpdateOrganizationInput", "source": "req.body"}
+      ],
+      "returns": "Promise<Organization>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/stats",
+      "serviceFile": "server/services/dashboard.service.ts",
+      "function": "getStats",
+      "parameters": [
+        {"name": "organizationId", "type": "number", "source": "req.user.organizationId"}
+      ],
+      "returns": "Promise<DashboardStats>",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "serviceFile": "server/index.ts",
+      "function": "healthCheck",
+      "parameters": [],
+      "returns": "HealthResponse",
+      "authenticated": false
+    }
+  ]
+}
